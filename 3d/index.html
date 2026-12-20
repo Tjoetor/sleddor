@@ -202,6 +202,23 @@ textarea{width:100%;border:2px solid #c6d6ef;border-radius:16px;padding:13px;fon
 .trofee.won{background:linear-gradient(#fff6cf,#ffe59a);color:#5a3a06;box-shadow:inset 0 0 0 2px #ffcf3a}
 .trofee.won .ico{opacity:1;color:#e08a00}
 
+/* Feestspellen */
+#partyTag{display:flex;align-items:center;gap:7px;margin:8px auto 0;padding:9px 18px;font-weight:900;background:linear-gradient(#ff5fa2,#e8322c);color:#fff;border-color:#ffffff66}
+#partyTag svg{width:18px;height:18px}
+#partyList{display:grid;gap:10px;margin:6px 0 10px}
+.partyTile{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:clamp(96px,17cqh,150px);padding:10px 14px;border-radius:20px;overflow:hidden;border:2px solid #ffffffb8;color:#fff;text-align:left;background:#17305c}
+.partyTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.partyTile::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#0b1c44d9)}
+.partyTile span,.partyTile b{position:relative;z-index:1}
+.partyTile strong{display:block;font-size:21px;font-style:italic;line-height:1.05;text-shadow:0 2px 0 #0b1c44}
+.partyTile small{display:block;font-size:13px;opacity:.95}
+.partyTile b{color:#ffd21f;font-size:18px;letter-spacing:1px;white-space:nowrap}
+.partyStars{font-size:34px;color:#ffc21a;letter-spacing:4px;margin:2px 0}.partyStars i{color:#c9d3e6;font-style:normal}
+.partyTable{display:grid;gap:4px;margin:8px 0 12px;text-align:left}
+.partyRow{display:flex;gap:10px;align-items:center;margin:0;padding:6px 12px;border-radius:12px;background:#eef3fb;color:#17305c;font-size:14.5px}
+.partyRow.me{background:#ffe9a6;font-weight:900}.partyRow b{width:16px}.partyRow span{flex:1}.partyRow em{font-style:normal;font-variant-numeric:tabular-nums}
+.partyTile b i{color:#ffffff66;font-style:normal}
+
 #name{min-height:48px;line-height:1.04}
 #name span{text-align:left}
 #name small{display:block;color:#ffdd71;font-size:13px;margin-top:3px}
@@ -688,6 +705,23 @@ textarea{width:100%;border:2px solid #c6d6ef;border-radius:16px;padding:13px;fon
 .trofee.won{background:linear-gradient(#fff6cf,#ffe59a);color:#5a3a06;box-shadow:inset 0 0 0 2px #ffcf3a}
 .trofee.won .ico{opacity:1;color:#e08a00}
 
+/* Feestspellen */
+#partyTag{display:flex;align-items:center;gap:7px;margin:8px auto 0;padding:9px 18px;font-weight:900;background:linear-gradient(#ff5fa2,#e8322c);color:#fff;border-color:#ffffff66}
+#partyTag svg{width:18px;height:18px}
+#partyList{display:grid;gap:10px;margin:6px 0 10px}
+.partyTile{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:clamp(96px,17vh,150px);padding:10px 14px;border-radius:20px;overflow:hidden;border:2px solid #ffffffb8;color:#fff;text-align:left;background:#17305c}
+.partyTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.partyTile::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#0b1c44d9)}
+.partyTile span,.partyTile b{position:relative;z-index:1}
+.partyTile strong{display:block;font-size:21px;font-style:italic;line-height:1.05;text-shadow:0 2px 0 #0b1c44}
+.partyTile small{display:block;font-size:13px;opacity:.95}
+.partyTile b{color:#ffd21f;font-size:18px;letter-spacing:1px;white-space:nowrap}
+.partyStars{font-size:34px;color:#ffc21a;letter-spacing:4px;margin:2px 0}.partyStars i{color:#c9d3e6;font-style:normal}
+.partyTable{display:grid;gap:4px;margin:8px 0 12px;text-align:left}
+.partyRow{display:flex;gap:10px;align-items:center;margin:0;padding:6px 12px;border-radius:12px;background:#eef3fb;color:#17305c;font-size:14.5px}
+.partyRow.me{background:#ffe9a6;font-weight:900}.partyRow b{width:16px}.partyRow span{flex:1}.partyRow em{font-style:normal;font-variant-numeric:tabular-nums}
+.partyTile b i{color:#ffffff66;font-style:normal}
+
 #name{min-height:48px;line-height:1.04}
 #name span{text-align:left}
 #name small{display:block;color:#ffdd71;font-size:13px;margin-top:3px}
@@ -1036,6 +1070,7 @@ textarea{width:100%;border:2px solid #c6d6ef;border-radius:16px;padding:13px;fon
 <div class="base">
 <div id="callout"></div>
 <div class="raceChoice"><button class="tag" data-act="difficulty" id="difficulty" hidden></button><button class="tag" id="learnRace" data-act="learnRace">Uitleg <b>?</b></button><button class="tag" id="shelfTag" data-act="shelf" aria-label="Prijzenkast"></button></div>
+<button class="tag" id="partyTag" data-act="party"><b data-icon="star"></b>Feestspellen</button>
 <div class="actions">
 <button class="extra" data-act="courses"><b data-icon="peaks"></b>Pistes</button>
 <button class="primary" data-act="go"><b data-icon="play"></b><span id="go">Speel</span></button>
@@ -1839,6 +1874,14 @@ class Run{
    }else if(o.kind==='ring'){
     if(d<=2.02){this.rings++;this.perfect+=+(d<.78);if(c.battle){gain(this,d<.78 ? 0.65:.38);this.boost=Math.max(this.boost,d<.78 ? 0.71:.26)}else this.boost=d<.78?2.36:1.12;this.emit(d<.78?'perfect':'ring')}
     else {this.rough=true;this.emit('miss')}
+   }else if(o.bowl){
+    // Party bowling: the head pin passes its push on to the rows behind it.
+    const fr=(this.bowl??={})[o.frame]??={down:[],power:0};
+    let fall=d<o.hit;
+    if(fall&&!fr.down.length)fr.power=(1-d/o.hit)*(o.row?.6:1);
+    if(!fall&&o.row&&fr.power>=[0,.1,.3,.5][o.row]&&(o.col>0&&fr.down.includes(o.pin-o.row-1)||o.col<o.row&&fr.down.includes(o.pin-o.row)))fall=true;
+    if(fall){fr.down.push(o.pin);this.pins=(this.pins||0)+1;(this.fallen??=new Set()).add(this.n-1);if(d<o.hit)this.v*=.985;this.emit('pin',o.frame)}
+    if(o.pin===9)this.emit('frame',fr.down.length)
    }else if(d<o.hit){
     if(c.battle&&this.boost>0){this.emit('smash');continue}
     if(c.loose)loseSled(this,this.x>o.x?-1:1);
@@ -1850,7 +1893,7 @@ class Run{
   if(this.z>=c.len){this.done=true;if(c.battle)this.rank=1+this.foes.filter(p=>p.done).length;this.emit('end')}
  }
  result(){
-  return {...(this.c.loose?{lost:this.losses||0,caught:this.mounts||0}:{}),...(this.c.alpine?{clean:this.clean||0,slips:this.slips||0}:{}),...(this.c.battle?{rank:this.rank,pushes:this.pushes,falls:this.falls,outs:this.outs,balls:this.balls,uses:this.uses}:{}),ms:Math.round(this.tick*1000/120),stars:this.stars,rings:this.rings,perfect:this.perfect,hits:this.hits,short:this.short,chain:this.chain,near:this.near};
+  return {...(this.c.bowl?{pins:this.pins||0}:{}),...(this.c.loose?{lost:this.losses||0,caught:this.mounts||0}:{}),...(this.c.alpine?{clean:this.clean||0,slips:this.slips||0}:{}),...(this.c.battle?{rank:this.rank,pushes:this.pushes,falls:this.falls,outs:this.outs,balls:this.balls,uses:this.uses}:{}),ms:Math.round(this.tick*1000/120),stars:this.stars,rings:this.rings,perfect:this.perfect,hits:this.hits,short:this.short,chain:this.chain,near:this.near};
  }
 }
 const goalText=c=>['','Pak drie ringen','Scheer langs twee dennen','Raak twee ringen precies in het midden','Finish zonder botsing','Ontsnap in minder dan 24 s'][c.type];
@@ -2198,6 +2241,8 @@ function advancePack(r,steer){
    }
   }
   if(p.lost>0)pace=Math.min(pace,12.5);
+  // Party game Kroonjacht: the crown is heavy, so its bearer can be caught.
+  if(r.crownOn===p.id)pace-=1.7;
   p.v+=dt*2.84*((p.stun>0?8.7:pace)-p.v);
   p.z+=dt*p.v*(surface?surface.travel:1);p.air=c.lift(p.z);
   while(p.n<c.items.length&&c.items[p.n].z<=p.z){
@@ -3432,6 +3477,39 @@ class World3D extends World{
   }
   for(const m of [flames,poles,pools]){m.frustumCulled=false;G.add(m)}
  }
+ // Party games: a crown on the bearer's head, three balloons above every rider.
+ partyDraw(r,t){
+  const T=this.T,P=this.party;
+  if(!this.crown){
+   const gold=new T.MeshStandardMaterial({color:'#ffcf2a',emissive:'#ff9a10',emissiveIntensity:.6,metalness:.5,roughness:.3});
+   const g=this.crown=new T.Group(),band=new T.Mesh(new T.CylinderGeometry(.2,.18,.13,14,1,true),gold);band.material.side=T.DoubleSide;g.add(band);
+   for(let i=0;i<5;i++){const s=new T.Mesh(new T.ConeGeometry(.06,.17,6),gold);s.position.set(.19*Math.cos(i*1.257),.14,.19*Math.sin(i*1.257));g.add(s)}
+   g.scale.setScalar(1.5);
+   this.balloons=this.riders.slice(0,5).map(rr=>{
+    const set=new T.Group();
+    ['#ef2f2a','#ffc928','#2f8df0'].forEach((col,i)=>{
+     const b=new T.Mesh(new T.SphereGeometry(.2,14,12),new T.MeshStandardMaterial({color:col,roughness:.25,emissive:col,emissiveIntensity:.18}));
+     b.scale.y=1.2;b.position.set((i-1)*.3,2.25+(i===1?.22:0),-.15);
+     const line=new T.Mesh(new T.CylinderGeometry(.008,.008,1,4),new T.MeshBasicMaterial({color:'#ffffff'}));line.position.set((i-1)*.2,1.65,-.15);line.rotation.z=-(i-1)*.2;
+     const one=new T.Group();one.add(b,line);set.add(one)
+    });
+    rr.g.add(set);return set
+   })
+  }
+  const holder=P&&P.game.id==='kroon'?P.holder:null;
+  if(holder===null||holder===undefined){this.crown.visible=false}
+  else{
+   const rr=this.riders[holder<0?0:1+r.foes.findIndex(p=>p.id===holder)];
+   if(this.crown.parent!==rr.g)rr.g.add(this.crown);
+   this.crown.visible=true;this.crown.position.set(0,1.42+.03*Math.sin(t*5),-.12);this.crown.rotation.y=t*1.8
+  }
+  this.balloons.forEach((set,i)=>{
+   const on=P&&P.game.id==='ballon'&&(i===0||r.foes[i-1]);set.visible=!!on;
+   if(!on)return;
+   const left=P.left[i===0?-1:r.foes[i-1].id];
+   set.children.forEach((one,k)=>{one.visible=k<left;one.rotation.z=.08*Math.sin(t*2.3+k*2+i)})
+  })
+ }
  // Paint on the snow: piste edges, corner kerbs, braking chevrons, split and ramp kickers.
  decals(c,G){
   const T=this.T,P=[],C=[],v=new T.Vector3(),tc=new T.Color();
@@ -3562,7 +3640,7 @@ class World3D extends World{
     card.position.y=h*.46;card.userData.card=true;g.add(card)
    }
    this.at(o.z,this.dx(o.x,o.z),this.ground(o.z,o.x),g.position);g.rotation.y=-c.heading(o.z);
-   g.userData.o=o;G.add(g);this.hazards.push(g)
+   g.userData.o=o;g.userData.y=g.position.y;if(o.bowl)g.scale.setScalar(.95);G.add(g);this.hazards.push(g)
   }
  }
  rider(i){
@@ -3724,7 +3802,16 @@ class World3D extends World{
    Q.setFromEuler(E.set(0,-c.heading(o.z),0));M.compose(v,Q,S.setScalar(1));this.rings.im.setMatrixAt(n++,M)
   }
   this.rings.im.count=n;this.rings.im.instanceMatrix.needsUpdate=true;
-  for(const h of this.hazards){const o=h.userData.o;h.visible=o.i>=r.n-1&&o.z>z-4&&o.z<z+150}
+  for(const h of this.hazards){
+   const o=h.userData.o;
+   if(o.bowl){
+    // Bowling pins stay in view after you pass: standing, or knocked flat.
+    const down=r.fallen?.has(o.i);h.visible=o.z>z-7&&o.z<z+150;
+    h.rotation.z=down?follow(h.rotation.z,(o.col*2>=o.row?1:-1)*1.45,14):0;h.position.y=h.userData.y-(down?.25:0);continue
+   }
+   h.visible=o.i>=r.n-1&&o.z>z-4&&o.z<z+150
+  }
+  this.partyDraw(r,t);
   // Camera: 5 m behind, follows your line so you never ride at the screen edge.
   const back=ready?6.4:mix(6.2,5.0,smooth(clamp(cam.age/.8))),up=ready?2.7:2.05;
   cam.x=cam.snap3||this.snap?r.x:follow(cam.x??r.x,r.x,9);
@@ -4589,6 +4676,167 @@ function finishDifficulty(save){
 }
 
 ;
+// Party games: the Sleerace minigames on Sleddor's slopes. Free play: no records,
+// no replay codes, no cup points. The race simulation stays as it is; each game is a
+// layer of rules on top of what happens in the race (a shove, a snowball, a crash).
+const partyGames=[
+ {id:'kroon',name:'Kroonjacht',card:'kroon',goal:'Draag de kroon het langst',
+  how:'Eén slee draagt de kroon. Duw de drager of raak hem met een sneeuwbal en de kroon is van jou. Wie jou duwt, pakt hem weer af.'},
+ {id:'ballon',name:'Ballonnengevecht',card:'ballon',goal:'Knal de meeste ballonnen',
+  how:'Iedereen start met drie ballonnen. Een duw of een sneeuwbal knalt er één. Bots je of word je geduwd, dan ben je er zelf één kwijt.'},
+ {id:'bowling',name:'Sneeuwpoppen-bowling',card:'bowling',goal:'Gooi alle sneeuwpoppen om',
+  how:'Vijf groepjes van tien sneeuwpoppen. Raak de voorste precies in het midden en ze vallen allemaal: strike!'}
+];
+let party=null,partyBase='';
+const riderName=id=>id<0?'Jij':pilots[id];
+const partyBest=id=>db.party?.[db.user]?.[id]||0;
+function partyBox(){
+ if(trial)home();
+ box('party','Feestspellen','<div id="partyList">'+partyGames.map(g=>
+  '<button class="partyTile" data-party="'+g.id+'"><img alt="" draggable="false" src="'+cards[g.card]+'"><span><strong>'+g.name+'</strong><small>'+g.goal+'</small></span><b>'+
+  '★'.repeat(partyBest(g.id))+'<i>'+'★'.repeat(3-partyBest(g.id))+'</i></b></button>').join('')+'</div><p class="fine">Vrij spelen. Telt niet voor records of bekers.</p>');
+ $('sheet').classList.add('mountain')
+}
+// Every open course can host a party. A new game picks another slope than the last one.
+function partySlope(){
+ const all=[];
+ regions.forEach((a,w)=>{if(worldOpen(db,w))for(let i=1;i<=5;i++)all.push(tourBase(w,i))});
+ let pick;do pick=all[Math.floor(Math.random()*all.length)];while(pick===partyBase&&all.length>1);
+ return partyBase=pick
+}
+// The bowling lane is its own slope: five frames with a clear run-up, three small hops
+// in between and gentle bends. The seed moves the pins, the world sets the scenery.
+function bowlCourse(base,seed=1){
+ const rand=rng(seed*7919+13),len=566,frames=[72,172,272,372,472];
+ const heads=frames.map((z,i)=>(i%2?1:-1)*(rand()<.5?1:-1)*(.5+rand()*1.5));
+ const plan={theme:'Bowling',hint:'Raak de voorste sneeuwpop in het midden.',
+  turns:[[128,166,24],[226,264,-30],[328,366,27],[424,462,-22]],
+  jumps:[[104,22,2.4],[304,22,2.6],[504,26,3]],fork:[len+60,len+70,1],
+  drops:[[40,100,5],[190,260,6],[390,470,7]],edges:[],hazards:[],
+  line:frames.flatMap((z,i)=>[[z-24,heads[i]],[z+6,heads[i]]])};
+ const src=alpineCourse('vbowl','bowl',false,seed,1,'Sneeuwpoppenwand',false,'Sneeuwpoppenwand',len,rand,plan);
+ const items=src.items.filter(o=>o.kind!=='gate'&&!(o.kind==='star'&&frames.some(z=>o.z>z-3&&o.z<z+8)));
+ frames.forEach((z,frame)=>{
+  for(let row=0,pin=0;row<4;row++)for(let col=0;col<=row;col++,pin++)
+   items.push({kind:'snowman',bowl:true,frame,row,col,pin,z:z+row*1.6+col*.001,x:heads[frame]+(col-row/2)*1.06,hit:.72})
+ });
+ items.sort((a,b)=>a.z-b.z);
+ const region=regionOf(base);
+ return {...src,items,bowl:5,region,slot:region?+base[2]:0,total:items.filter(o=>o.kind==='star').length}
+}
+function startParty(id,fresh=true){
+ const game=partyGames.find(g=>g.id===id);if(!game)return;
+ if(!trial)trial={previous:c,rival};
+ rival=null;party={game};
+ const base=fresh||!partyBase?partySlope():partyBase;
+ c=game.id==='bowling'?bowlCourse(base,1+Math.floor(Math.random()*9999)):makeCourse(raceCourseKey(base,raceLevel(db)));
+ raceSetup();start()
+}
+function partyBegin(){
+ const id=party.game.id,five=()=>({[-1]:0,0:0,1:0,2:0,3:0});
+ party={game:party.game,over:0};
+ if(id==='kroon')Object.assign(party,{holder:null,time:five(),immune:0});
+ if(id==='ballon')Object.assign(party,{left:{[-1]:3,0:3,1:3,2:3,3:3},pops:five(),next:5});
+ world.party=party
+}
+function nearestRider(from,skip){
+ let best=null,gap=1e9;
+ for(const p of [run,...run.foes]){
+  const id=p===run?-1:p.id;
+  if(id===skip||p.done||p.fall>0)continue;
+  const d=Math.abs(p.z-from);if(d<gap){gap=d;best=id}
+ }
+ return best
+}
+function crownTo(id,text){
+ if(id===null||id===party.holder)return;
+ party.holder=id;party.immune=1.4;run.crownOn=id;
+ flash(text||(id<0?'De kroon is van jou!':pilots[id]+' pakt de kroon!'));
+ audio.chord();world.burst('#ffd21f',46);buzz(24)
+}
+function pop(victim,by){
+ const b=party;if(b.left[victim]<=0)return false;
+ b.left[victim]--;if(by!==null)b.pops[by]++;
+ if(victim<0||by===-1){audio.tone(victim<0?170:880,.09,.4,0,victim<0?60:1500);world.burst(victim<0?'#ff4b3a':'#ffd21f',40,1.1);buzz(victim<0?40:16)}
+ if(victim<0&&!b.left[-1]){b.over=run.time+.9;flash('Al je ballonnen zijn geknald!')}
+ return true
+}
+function partySignal(ev,p){
+ const id=party.game.id;
+ if(id==='kroon'&&party.holder!==null){
+  if((ev==='shove'||ev==='ball'||ev==='out')&&p===party.holder&&!party.immune)crownTo(-1);
+  else if(ev==='shoved'&&party.holder===-1)crownTo(p,pilots[p]+' pakt je kroon!');
+  else if((ev==='drop'||ev==='hit')&&party.holder===-1)crownTo(nearestRider(run.z,-1),'Kroon kwijt!')
+ }
+ if(id==='ballon'){
+  if(ev==='shove'||ev==='ball'||ev==='out'){if(pop(p,-1))flash('Knal! '+pilots[p]+' heeft er nog '+party.left[p])}
+  else if(ev==='shoved'){if(pop(-1,p))flash(pilots[p]+' knalt je ballon!')}
+  else if(ev==='drop'||ev==='hit'){if(pop(-1,null))flash('Ballon geknald!')}
+ }
+ if(id==='bowling'){
+  if(ev==='pin')audio.tone(300+run.pins*9,.08,.3,0,160);
+  if(ev==='frame'){flash(p===10?'Strike!':p?p+' om!':'Mis!');if(p===10){audio.chord();world.burst('#ffd21f',70,1.3);buzz(30)}}
+ }
+}
+function partyTick(dt){
+ const id=party.game.id,r=run;let text='';
+ if(id==='kroon'){
+  if(party.holder===null){
+   if(r.time>1.2)crownTo(r.foes.reduce((a,b)=>a.z>b.z?a:b).id,'Pak de kroon!');
+   text='Wie pakt de kroon?'
+  }else{
+   party.immune=Math.max(0,party.immune-dt);
+   party.time[party.holder]+=dt;
+   const f=party.holder<0?null:r.foes.find(p=>p.id===party.holder);
+   if(f&&(f.fall>0||f.done))crownTo(nearestRider(f.z,f.id));
+   const gap=f?Math.round(f.z-r.z):0;
+   text=f?'♛ '+pilots[f.id]+' · '+Math.abs(gap)+' m '+(gap>=0?'voor je':'achter je'):'♛ Jij · '+party.time[-1].toFixed(1).replace('.',',')+' s'
+  }
+ }
+ if(id==='ballon'){
+  if(r.time>party.next){
+   party.next=r.time+3.5+Math.random()*4;
+   const alive=r.foes.filter(p=>party.left[p.id]>0&&!p.done);
+   if(alive.length>1){
+    const a=alive[Math.floor(Math.random()*alive.length)],b=alive.filter(p=>p!==a).sort((x,y)=>Math.abs(x.z-a.z)-Math.abs(y.z-a.z))[0];
+    pop(b.id,a.id)
+   }
+  }
+  text='Ballonnen '+party.left[-1]+' · Geknald '+party.pops[-1];
+  if(party.over&&r.time>=party.over&&mode==='run'){partyResult(r.result());return}
+ }
+ if(id==='bowling')text='Sneeuwpoppen '+(r.pins||0)+' / '+c.bowl*10;
+ if(countdown<=0)$('combo').textContent=text
+}
+function partyResult(s){
+ const g=party.game;let stars=1,big='',line='',rows='';
+ const table=(score,unit)=>[-1,0,1,2,3].map(id=>({id,n:score(id)})).sort((a,b)=>b.n-a.n||a.id-b.id).map((a,i)=>
+  '<p class="partyRow'+(a.id<0?' me':'')+'"><b>'+(i+1)+'</b><span>'+riderName(a.id)+'</span><em>'+unit(a.n)+'</em></p>').join('');
+ if(g.id==='kroon'){
+  if(party.holder===-1&&run.done&&!party.bonus){party.bonus=true;party.time[-1]+=3}
+  const mine=party.time[-1],rank=1+[0,1,2,3].filter(id=>party.time[id]>mine).length;
+  stars=rank===1?3:rank===2?2:1;big=mine.toFixed(1).replace('.',',')+' s';
+  line=(rank===1?'Jij droeg de kroon het langst!':rank+'e plaats')+(party.bonus?' · Met de kroon over de finish: +3 s':'');
+  rows=table(id=>party.time[id],n=>n.toFixed(1).replace('.',',')+' s')
+ }
+ if(g.id==='ballon'){
+  const score=id=>party.pops[id]*10+party.left[id],mine=score(-1),rank=1+[0,1,2,3].filter(id=>score(id)>mine).length;
+  stars=rank===1?3:rank===2?2:1;big=party.pops[-1]+' geknald';
+  line=(rank===1?'Jij knalde de meeste ballonnen!':rank+'e plaats')+' · Nog '+party.left[-1]+' over';
+  rows=table(id=>score(id),n=>Math.floor(n/10)+' knallen · '+n%10+' over')
+ }
+ if(g.id==='bowling'){
+  const max=c.bowl*10,n=s.pins||0;
+  stars=n>=max*.8?3:n>=max*.56?2:1;big=n+' / '+max;line=n===max?'Alles om. Perfect spel!':stars===3?'Meesterworp!':'Mik op de voorste sneeuwpop.'
+ }
+ db.party??={};db.party[db.user]??={};
+ const fresh=stars>partyBest(g.id);if(fresh)db.party[db.user][g.id]=stars;
+ persist();setMode('result');pedals.clear();audio.stopVoice();audio.chord();world.burst('#ffdd23',58);
+ box('partyEnd',g.name,'<p>'+c.name+'</p><div class="bignum">'+big+'</div><p class="partyStars">'+'★'.repeat(stars)+'<i>'+'★'.repeat(3-stars)+'</i></p><p>'+line+'</p>'+
+  (rows?'<div class="partyTable">'+rows+'</div>':'')+button('partyAgain','Nog eens','retry')+'<div class="duo">'+button('partyNext','Andere piste','play','secondary')+button('party','Feestspellen','star','secondary')+'</div>','party')
+}
+
+;
 'use strict';
 const $=id=>document.getElementById(id);
 const icon=k=>'<svg class="ico" aria-hidden="true"><use href="#i-'+k+'"/></svg>';
@@ -4707,6 +4955,7 @@ function choose(key,classic=false){
 }
 function home(){
  if(trial){c=trial.previous;rival=trial.rival;trial=null}
+ party=null;world.party=null;
  cupLap=null;
  closeBox();audio.stopVoice();refreshDay();raceSetup();
  $('name').innerHTML=(model?'<canvas width="112" height="112" id="myHead"></canvas>':icon('hat'))+'<span>'+(storageLook().name||'Mijn rijder')+'<small>'+(storageLook().name?'Mijn rijder':'Kies je naam')+'</small></span>'+icon('edit');
@@ -4730,6 +4979,7 @@ function start(lap=null){
   el.style.background='';
  });
  if(db.ghost&&(!c.battle||rival)){try{ghost=rival||(!trial&&prior&&makeReplay(c.key,db.user,prior.code))}catch{}}
+ if(party)partyBegin();else world.party=null;
  raceLow=1;world.load(c,suit());run=new Run(c,signal);setMode('run');inputs=[];lastRun=null;heldSample=0;lineUp();showFeet();
  $('toast').getAnimations?.().forEach(x=>x.cancel());$('toast').textContent='';hud();
 }
@@ -4774,7 +5024,7 @@ function signal(ev,p){
   case 'land':audio.tone(120,.52,.33,0,33);world.burst('#fff',34);buzz(21);break;
   case 'end':{
    const s=run.result();
-   if(trial){trialResult(s);break}
+   if(trial){party?partyResult(s):trialResult(s);break}
    const beforeWorld=unlockedWorld(db),cup=recordTour(db,cupLap,run),{fresh,unlocks}=saveScore(s);
    const cupWon=!!cup&&cup.rounds.length===cup.slots.length&&cupTable(cup)[0].id===-1;
    const prizes=awardTrophies(db,{c,s,low:raceLow,rival,buik:!!run.lost,cupWon});
@@ -4786,9 +5036,10 @@ function signal(ev,p){
    resultBox();break
   }
  }
+ if(party&&ev!=='end')partySignal(ev,p)
 }
 function resultBox(){
- if(trial){trialResult(run.result());return}
+ if(trial){party?partyResult(run.result()):trialResult(run.result());return}
  if(lastRun.cup){cupResults(lastRun.cup,true);return}
  const {s,fresh}=lastRun;
  const diff=rival?rival.ms-s.ms:prior?prior.ms-s.ms:0;
@@ -4907,6 +5158,9 @@ function act(key){
   case 'next':choose((c.battle?'r':'')+tourBase(c.region||0,(c.slot||c.type)%5+1));break;
   case 'go':start();break;
   case 'shelf':shelfBox();break;
+  case 'party':partyBox();break;
+  case 'partyAgain':if(party)startParty(party.game.id,false);break;
+  case 'partyNext':if(party)startParty(party.game.id);break;
   case 'close':returnBox();break;
   case 'pause':pause();break;
   case 'resume':closeBox();queued=0;showFeet();audio.unlock();setMode('run');break;
@@ -4940,6 +5194,7 @@ document.addEventListener('click',e=>{
  if(d.world!==undefined){selectRegion(+d.world);return}
  if(d.trail!==undefined){toggleTrail(+d.trail);return}
  if(d.test!==undefined){trialRace(+d.test);return}
+ if(d.party!==undefined){startParty(d.party);return}
  if(d.tab){discipline=d.tab;drawSlopes();return}
  if(d.pick){pistePick=d.pick;drawSelection();return}
  if(d.heel||d.act==='go'&&mode==='run'||e.detail&&['turbo','throw'].includes(d.act))return;act(d.act)
@@ -5133,7 +5388,7 @@ function frame(now){
     }
     run.footStep(heldSample,action,true);acc-=1/120
   }
-  if(mode==='run'){hud();audio.mix(run)}
+  if(mode==='run'){hud();audio.mix(run);if(party)partyTick(dt)}
  }
  world.paint(run,clock,dt,mode,ghost);requestAnimationFrame(frame)
 }
@@ -5167,7 +5422,7 @@ function boot(){
   for(const node of document.querySelectorAll('[data-icon]'))node.innerHTML=icon(node.dataset.icon);
   if(window.matchMedia&&matchMedia('(pointer:fine)').matches)document.querySelector('.how span').textContent='Stuur met ← → · Samen remmen';
   world=new World3D($('view'),{});
-  if(location.search.includes('debug=1'))window.sleddorDebug={get run(){return run},loseSled,ride(k){if(choose(k))start()}};
+  if(location.search.includes('debug=1'))window.sleddorDebug={get run(){return run},get party(){return party},loseSled,ride(k){if(choose(k))start()},startParty,partySignal};
   if(adoptName(location.hash))c=makeCourse(currentKey(db,(db.style==='solo'?'':'r')+selectedTrack()));
   else if(!device.native){try{if(!device.read(storeKey))persist()}catch{notify('Opslag niet beschikbaar. Bewaar je naamlink.')}}
   if(!unpack(location.hash)){home();if(!$('notice').textContent&&/^#SD[2-9]~/.test(location.hash))notify('Deze uitdagingslink is onvolledig.')}
