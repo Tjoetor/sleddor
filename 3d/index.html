@@ -2118,6 +2118,21 @@ function loseSled(r,sign){
 // drops back within two seconds whatever the slope, so the catch is always playable.
 function sledStep(r,dt){
  const s=r.lost,c=r.c;
+ // Hitch a ride: slide up right behind a rival, grab their sled and let them tow you
+ // for two seconds. Then your own sled is back under you, with a push.
+ if(r.hitch){
+  const f=r.foes.find(p=>p.id===r.hitch.id),h=r.hitch;h.t+=dt;
+  const ok=f&&!f.done&&!(f.fall>0)&&f.z-r.z<4.5&&h.t<2.1&&r.air<=0;
+  if(ok){
+   if(f.z-1.25>r.z)r.z=Math.min(c.len,f.z-1.25);
+   r.v=Math.max(r.v,f.v);r.x+=(f.x-r.x)*Math.min(1,dt*9);r.dx*=1-Math.min(1,dt*8);r.guard=Math.max(r.guard,.3);s.z=r.z;s.x=r.x;return
+  }
+  r.hitch=null;r.lost=null;r.boost=.9;r.guard=1;r.mounts=(r.mounts||0)+1;r.hitches=(r.hitches||0)+1;gain(r,.25);r.emit('mount');return
+ }
+ if(r.air<=0&&s.t>.5)for(const f of r.foes){
+  const dz=f.z-r.z;
+  if(!f.done&&!(f.fall>0)&&!(f.lost>0)&&f.air<=0&&dz>.3&&dz<2.3&&Math.abs(f.x-r.x)<.95){r.hitch={id:f.id,t:0};r.emit('hitch',f.id);return}
+ }
  if(r.air<=0){
   s.t+=dt;s.u=Math.max(-6,s.u-7*dt);s.gap+=s.u*dt;
   s.dx*=1-1.1*dt;s.x=clamp(s.x+dt*s.dx,-3.7,3.7)
@@ -2135,7 +2150,7 @@ function tumble(r,p,side){
  if(p.fall>0||p.air>0)return;
  p.fall=.94;p.fallDir=side;p.shove=0;p.stun=0;p.dx=0;p.v=5;p.boost=0;p.guard=2.2;p.wind=0;
  if(p===r){
-  r.lost=null;r.falls++;r.combo=0;r.draft=0;r.charge=Math.min(.35,r.charge);r.flash=1.1;r.emit('drop')
+  r.lost=null;r.hitch=null;r.falls++;r.combo=0;r.draft=0;r.charge=Math.min(.35,r.charge);r.flash=1.1;r.emit('drop')
  }else if(p.hitBy>0){
   r.outs++;gain(r,.34);r.emit('out',p.id);p.hitBy=0
  }
@@ -3758,7 +3773,7 @@ class World3D extends World{
    this.beacon.rotation.x=Math.PI;this.scene.add(this.beacon)
   }
   if(this.spare){
-   this.spare.visible=this.beacon.visible=!!r.lost;
+   this.spare.visible=this.beacon.visible=!!r.lost&&!r.hitch;
    if(r.lost){
     const s=r.lost;
     this.at(s.z,this.dx(s.x,s.z),this.ground(s.z,s.x)+c.lift(s.z)*.5,this.spare.position);
@@ -4016,7 +4031,7 @@ function raceHud(){
  $('throw').setAttribute('aria-disabled',String(!foe));
  $('fill').style.width=(r.charge*100)+'%';
  $('meterText').textContent=r.fall?'Terug naar de piste':ready?(foe?'100% · Kies één':'100% · Boost klaar'):Math.floor(r.charge*100)+'% geladen';
- $('useHint').textContent=r.lost?'Glij naar je slee!':ready?(braking?'Rem los voor boost':foe?'↑ Boost   ↓ '+pilots[foe.id]:'↑ Boost · Geen doel'):r.time<hintUntil?powerHint:r.draft>.25?'Slipstream +21%/s':'Pak sterren en ringen';
+ $('useHint').textContent=r.lost?'Glij naar je slee of grijp een rivaal!':ready?(braking?'Rem los voor boost':foe?'↑ Boost   ↓ '+pilots[foe.id]:'↑ Boost · Geen doel'):r.time<hintUntil?powerHint:r.draft>.25?'Slipstream +21%/s':'Pak sterren en ringen';
  $('count').textContent=countdown>0?Math.ceil(countdown/.62):r.time<.46?'GO!':'';
  $('alert').className=r.threat<0?'left':'right';
  $('alert').textContent=r.threat&&!r.fall&&!r.guard?'!':'';
@@ -5086,6 +5101,7 @@ function signal(ev,p){
   case 'hit':
    audio.voice('hit');audio.tone(135,.54,.39,0,38);world.burst('white',68,1.43);buzz(50);flash(p==='snowman'?'Kopje onder!':'Oeps!');break;
   case 'lost':flash('Slee kwijt!');audio.voice('fall');world.burst('white',50,1.2);buzz(45);break;
+  case 'hitch':flash('Achterop bij '+pilots[p]+'!');audio.chord();world.burst('#22e2ff',40);buzz(22);break;
   case 'mount':flash('Terug op je slee!');audio.chord();world.burst('#ffce17',40);buzz(18);break;
   case 'sledBack':flash('Slee teruggebracht');audio.tone(150,.3,.3,0,60);break;
   case 'jump':
