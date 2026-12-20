@@ -192,6 +192,16 @@ textarea{width:100%;border:2px solid #c6d6ef;border-radius:16px;padding:13px;fon
 @media(max-height:670px){#hud #help{bottom:auto;top:calc(var(--t) + 104px);max-width:96%}#hud #help:not(:empty){opacity:.96}#count{top:29%}#hud .velocity,#hud .tally{bottom:calc(var(--rim) + var(--pad) + 6px)}}
 
 
+/* Prijzenkast */
+#shelfTag{gap:5px}#shelfTag .ico{width:1.1em;height:1.1em;color:#ffcf3a}
+.raceChoice{flex-wrap:nowrap}
+.kast{display:grid;gap:7px;max-height:52cqh;overflow:auto;text-align:left;margin:8px 0 12px;padding-right:2px;-webkit-overflow-scrolling:touch}
+.trofee{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:14px;background:#eef3fb;color:#7c8aa6}
+.trofee .ico{flex:none;width:26px;height:26px;opacity:.45}
+.trofee strong{display:block;font-size:15px;line-height:1.2}.trofee small{display:block;font-size:12.5px;line-height:1.25}
+.trofee.won{background:linear-gradient(#fff6cf,#ffe59a);color:#5a3a06;box-shadow:inset 0 0 0 2px #ffcf3a}
+.trofee.won .ico{opacity:1;color:#e08a00}
+
 #name{min-height:48px;line-height:1.04}
 #name span{text-align:left}
 #name small{display:block;color:#ffdd71;font-size:13px;margin-top:3px}
@@ -668,6 +678,16 @@ textarea{width:100%;border:2px solid #c6d6ef;border-radius:16px;padding:13px;fon
 @media(max-height:670px){#hud #help{bottom:auto;top:calc(var(--t) + 104px);max-width:96%}#hud #help:not(:empty){opacity:.96}#count{top:29%}#hud .velocity,#hud .tally{bottom:calc(var(--rim) + var(--pad) + 6px)}}
 
 
+/* Prijzenkast */
+#shelfTag{gap:5px}#shelfTag .ico{width:1.1em;height:1.1em;color:#ffcf3a}
+.raceChoice{flex-wrap:nowrap}
+.kast{display:grid;gap:7px;max-height:52vh;overflow:auto;text-align:left;margin:8px 0 12px;padding-right:2px;-webkit-overflow-scrolling:touch}
+.trofee{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:14px;background:#eef3fb;color:#7c8aa6}
+.trofee .ico{flex:none;width:26px;height:26px;opacity:.45}
+.trofee strong{display:block;font-size:15px;line-height:1.2}.trofee small{display:block;font-size:12.5px;line-height:1.25}
+.trofee.won{background:linear-gradient(#fff6cf,#ffe59a);color:#5a3a06;box-shadow:inset 0 0 0 2px #ffcf3a}
+.trofee.won .ico{opacity:1;color:#e08a00}
+
 #name{min-height:48px;line-height:1.04}
 #name span{text-align:left}
 #name small{display:block;color:#ffdd71;font-size:13px;margin-top:3px}
@@ -1015,7 +1035,7 @@ textarea{width:100%;border:2px solid #c6d6ef;border-radius:16px;padding:13px;fon
 </div>
 <div class="base">
 <div id="callout"></div>
-<div class="raceChoice"><button class="tag" data-act="difficulty" id="difficulty" hidden></button><button class="tag" id="learnRace" data-act="learnRace">Zo speel je <b>?</b></button></div>
+<div class="raceChoice"><button class="tag" data-act="difficulty" id="difficulty" hidden></button><button class="tag" id="learnRace" data-act="learnRace">Uitleg <b>?</b></button><button class="tag" id="shelfTag" data-act="shelf" aria-label="Prijzenkast"></button></div>
 <div class="actions">
 <button class="extra" data-act="courses"><b data-icon="peaks"></b>Pistes</button>
 <button class="primary" data-act="go"><b data-icon="play"></b><span id="go">Speel</span></button>
@@ -3729,7 +3749,7 @@ function raceHud(){
  const r=run,tools=$('tools'),ready=r.charge>=1&&!r.fall&&r.stun<=.2&&!r.actionLock&&countdown<=0&&(r.tick>=54||r.launched);
  const foe=ready?targetAhead(r):null;
  const braking=pedals.mask===3;
- $('place').textContent=r.rank;
+ $('place').textContent=r.rank;if(r.time>5)raceLow=Math.max(raceLow,r.rank);
  packDots.forEach((b,i)=>b.style.left=clamp(r.foes[i].z/c.len)*100+'%');
  tools.classList.toggle('ready',ready);tools.classList.toggle('braking',braking);tools.classList.toggle('locked',!!foe);
  $('turbo').setAttribute('aria-disabled',String(!ready||braking));
@@ -4186,6 +4206,60 @@ function activeTrail(db){
 }
 
 ;
+// Prijzenkast: achievements earned by playing. Nothing to buy, nothing to lose:
+// a trophy stays once it is won, and none of them makes a sled faster.
+const prizeList=[
+ ['eerste','Eerste afdaling','Kom één keer over de finish.'],
+ ['winst','Eerste overwinning','Win een race tegen de vier rivalen.'],
+ ['comeback','Van laatste naar eerste','Lig vijfde en win toch.'],
+ ['puur','Op eigen kracht','Win een race zonder boost.'],
+ ['schoon','Foutloos','Win zonder val, botsing of verloren slee.'],
+ ['expert','Bergkoning','Win een race op Expert.'],
+ ['ringen','Ringmeester','Vlieg in één rit door alle drie de ringen.'],
+ ['duwer','Bergbewaker','Duw 10 rivalen van de berg.',t=>t.outs,10],
+ ['werper','Scherpschutter','Raak 10 rivalen met een sneeuwbal.',t=>t.balls,10],
+ ['vanger','Sleevanger','Pak 5 keer je weggeschoten slee terug.',t=>t.caught,5],
+ ['buik','Buikfinish','Glij zonder slee over de finish.'],
+ ['dare','Uitdager verslagen','Versla de rit die een vriend je stuurde.'],
+ ['dag','Berg van de dag','Rijd de dagpiste.'],
+ ['reiziger','Wereldreiziger','Finish in alle vijf de werelden.',t=>t.worlds.length,5],
+ ['beker','Bekerwinnaar','Win een beker.'],
+ ['sterren','Sterrenregen','Verzamel 500 sterren op de piste.',t=>t.stars,500]
+];
+function trophyShelf(store,user=store.user){
+ store.shelf??={};
+ const s=store.shelf[user]??={};
+ s.won=s.won&&typeof s.won==='object'?s.won:{};
+ const t=s.tally=s.tally&&typeof s.tally==='object'?s.tally:{};
+ for(const k of ['outs','balls','caught','stars','races'])t[k]=Number.isSafeInteger(t[k])&&t[k]>=0?t[k]:0;
+ t.worlds=Array.isArray(t.worlds)?t.worlds.filter(w=>Number.isInteger(w)&&w>=0&&w<5):[];
+ return s
+}
+// ctx: {c, s, low, rival, buik, cupWon}. Returns the prizeList won by this ride.
+function awardTrophies(store,ctx,user=store.user){
+ const shelf=trophyShelf(store,user),t=shelf.tally,{c,s}=ctx,fresh=[];
+ t.races++;t.stars+=s.stars||0;t.outs+=s.outs||0;t.balls+=s.balls||0;t.caught+=s.caught||0;
+ const w=c.region||0;if(!t.worlds.includes(w))t.worlds.push(w);
+ const won=c.battle&&s.rank===1;
+ const now={
+  eerste:true,winst:won,comeback:won&&ctx.low>=5,puur:won&&s.uses===0,
+  schoon:won&&!s.falls&&!s.hits&&!s.lost,expert:won&&c.level===2,ringen:s.rings===3,
+  buik:!!ctx.buik,dare:!!ctx.rival&&ctx.rival.user!==user&&s.ms<ctx.rival.ms,dag:!!c.daily,beker:!!ctx.cupWon
+ };
+ for(const [id,title,,count,goal] of prizeList){
+  if(shelf.won[id])continue;
+  if(count?count(t)>=goal:now[id]){shelf.won[id]=ctx.rival&&id==='dare'?(ctx.rival.name||1):1;fresh.push(title)}
+ }
+ return fresh
+}
+function trophyCount(store,user=store.user){return Object.keys(trophyShelf(store,user).won).filter(id=>prizeList.some(t=>t[0]===id)).length}
+function trophyRows(store,user=store.user){
+ const shelf=trophyShelf(store,user);
+ return prizeList.map(([id,title,how,count,goal])=>({id,title,how,won:!!shelf.won[id],
+  who:typeof shelf.won[id]==='string'?shelf.won[id]:'',progress:count&&!shelf.won[id]?Math.min(goal,count(shelf.tally))+'/'+goal:''}))
+}
+
+;
 // Pick a destination, then a single run, a time trial or its championship.
 let pistePick='1',discipline='race',cupLap=null,worldPick=0,trial=null;
 const slopeShots=['duwgraat','flachau','boost','vlieg','bob','lawine'];
@@ -4418,7 +4492,7 @@ function selectedTrack(){
 const lastKey=selectedTrack();
 let c=makeCourse(currentKey(db,(db.style==='solo'?'':'r')+lastKey));
 let world,run,mode='boot',panel='',rival,ghost,room=web&&validId(db.room)?db.room:'',remote=[],pendingRoom='',lastRun,prior;
-let inputs=[],acc=0,previous=0,clock=0,noticeTimer,lastDraw=0,heldSample=0;
+let raceLow=1,inputs=[],acc=0,previous=0,clock=0,noticeTimer,lastDraw=0,heldSample=0;
 const suit=()=>db.suits[db.user]||0;
 function notify(s){clearTimeout(noticeTimer);$('notice').textContent=s;noticeTimer=setTimeout(()=>$('notice').textContent='',2900)}
 function persist(){
@@ -4489,6 +4563,7 @@ function home(){
  $('callout').textContent=rival?rivalName()+'  ·  '+secs(rival.ms):c.daily?goalText(c):room?'Vriendenrace':c.region?regions[c.region].name+' · '+c.theme:c.battle?'':c.theme;
  $('difficulty').hidden=!c.battle;
  $('difficulty').innerHTML=levelMark(c.level)+'<span>Rivalen · '+levelLabel(c.level)+'</span><b>▾</b>';
+ $('shelfTag').innerHTML=icon('cup')+'<span>'+trophyCount(db)+'/'+prizeList.length+'</span>';
  $('go').textContent=c.battle||rival?'Race':'Speel';
  syncSound();setMode('home');run=new Run(c);ghost=null;world.load(c,suit());lastDraw=0;
 }
@@ -4501,7 +4576,7 @@ function start(lap=null){
   el.style.background='';
  });
  if(db.ghost&&(!c.battle||rival)){try{ghost=rival||(!trial&&prior&&makeReplay(c.key,db.user,prior.code))}catch{}}
- world.load(c,suit());run=new Run(c,signal);setMode('run');inputs=[];lastRun=null;heldSample=0;lineUp();showFeet();
+ raceLow=1;world.load(c,suit());run=new Run(c,signal);setMode('run');inputs=[];lastRun=null;heldSample=0;lineUp();showFeet();
  $('toast').getAnimations?.().forEach(x=>x.cancel());$('toast').textContent='';hud();
 }
 function pause(){
@@ -4547,9 +4622,11 @@ function signal(ev,p){
    const s=run.result();
    if(trial){trialResult(s);break}
    const beforeWorld=unlockedWorld(db),cup=recordTour(db,cupLap,run),{fresh,unlocks}=saveScore(s);
+   const cupWon=!!cup&&cup.rounds.length===cup.slots.length&&cupTable(cup)[0].id===-1;
+   const prizes=awardTrophies(db,{c,s,low:raceLow,rival,buik:!!run.lost,cupWon});
    keepProgress(db);persist();
    const opened=unlockedWorld(db)>beforeWorld?unlockedWorld(db):0;
-   lastRun={s,fresh,unlocks,cup,opened,code:encode(inputs,true,true)};audio.chord();audio.voice('finish');buzz(28);
+   lastRun={s,fresh,unlocks,cup,opened,prizes,code:encode(inputs,true,true)};audio.chord();audio.voice('finish');buzz(28);
    world.burst('#ffdd23',58);setMode('result');pedals.clear();
    if(room)syncBoard(lastRun.code);
    resultBox();break
@@ -4569,7 +4646,7 @@ function resultBox(){
  box('result',reward,'<p>'+c.label+' · '+(c.battle?levelLabel(c.level)+' · ':'')+localName(db.user)+'</p>'+badge(medal).replace('medals','medals big')+
  '<div class="bignum">'+secs(s.ms)+'</div><p>'+line+'</p>'+
  (c.battle?'<div class="summary"><div><b>'+s.pushes+'</b><small>Duwen</small></div><div><b>'+s.outs+'</b><small>Van de berg</small></div><div><b>'+s.balls+'</b><small>Raak</small></div></div>':'<div class="summary"><div><b>'+s.stars+'/'+c.total+'</b><small>Sterren</small></div><div><b>'+s.rings+'/3</b><small>Ringen</small></div><div><b>'+s.chain+'</b><small>Op rij</small></div></div>')+
- (lastRun.opened?button('worlds',regions[lastRun.opened].name+' vrijgespeeld!','peaks','unlocked'):lastRun.unlocks.length?button('profile',lastRun.unlocks.join(' · ')+' vrijgespeeld!','star','unlocked'):'<p class="fine">'+tip+'</p>')+button('go','Nog eens','retry')+'<div class="duo">'+button('ranking','Ranking','cup','secondary')+button('share',rival&&rival.user!==db.user?'Stuur terug':'Daag uit','share','secondary')+'</div>'+
+ (lastRun.opened?button('worlds',regions[lastRun.opened].name+' vrijgespeeld!','peaks','unlocked'):lastRun.unlocks.length?button('profile',lastRun.unlocks.join(' · ')+' vrijgespeeld!','star','unlocked'):lastRun.prizes?.length?button('shelf','Prijs: '+lastRun.prizes.join(' · '),'cup','unlocked'):'<p class="fine">'+tip+'</p>')+button('go','Nog eens','retry')+'<div class="duo">'+button('ranking','Ranking','cup','secondary')+button('share',rival&&rival.user!==db.user?'Stuur terug':'Daag uit','share','secondary')+'</div>'+
  '<div class="duo">'+button('home','Start','home','plain')+button('next','Volgende piste','flag','plain')+'</div>','home')
 }
 let serverState='',serial=0;
@@ -4640,6 +4717,11 @@ function dareText(link){
  const feat=c.battle?[['🥇','🥈','🥉'][s.rank-1]||'🏁',s.rank+'e plaats'].join(' ')+(s.pushes?'\n💥 '+s.pushes+(s.pushes===1?' duw':' duwen'):'')+(s.outs?'\n🪂 '+s.outs+' van de berg geduwd':''):'⭐ '+s.stars+' sterren · '+s.rings+'/3 ringen';
  return '🛷 '+me+' daagt je uit!\n\n🏔 '+c.label+(c.battle?' · '+levelLabel(c.level):'')+'\n⏱ '+secs(s.ms)+'\n'+feat+'\n\nDenk je dat je beter bent?\nVersla '+me+' → '+link
 }
+function shelfBox(){
+ const rows=trophyRows(db),n=rows.filter(r=>r.won).length;
+ box('shelf','Prijzenkast','<p>'+n+' van '+rows.length+' prijzen · '+localName(db.user)+'</p><div class="kast">'+rows.map(r=>
+  '<div class="trofee'+(r.won?' won':'')+'">'+icon(r.won?'cup':'star')+'<div><strong>'+r.title+(r.who?' · '+r.who:'')+'</strong><small>'+r.how+(r.progress?' ('+r.progress+')':'')+'</small></div></div>').join('')+'</div>','close')
+}
 async function share(runOnly){
  const code=runOnly?lastRun?.code:null;
  const packet=[c.loose?'SD9':c.level!==undefined?'SD8':c.region?'SD7':c.alpine?'SD6':'SD5',c.key,db.user,code||'x',room||'0'].join('~');
@@ -4670,6 +4752,7 @@ function act(key){
   case 'throw':power(2);break;
   case 'next':choose((c.battle?'r':'')+tourBase(c.region||0,(c.slot||c.type)%5+1));break;
   case 'go':start();break;
+  case 'shelf':shelfBox();break;
   case 'close':returnBox();break;
   case 'pause':pause();break;
   case 'resume':closeBox();queued=0;showFeet();audio.unlock();setMode('run');break;
