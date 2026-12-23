@@ -1,0 +1,3 @@
+# Zelfde als op GitHub Pages: beelden en modellen 10 minuten onthouden. De pagina zelf wordt elke keer nagevraagd: een nieuwe versie staat er meteen.
+/assets/*
+  Cache-Control: public, max-age=600

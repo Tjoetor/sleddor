@@ -1,0 +1,10 @@
+# Het spel zelf op Cloudflare: de map sleerace/ als gewone bestanden (gratis, onbeperkt aantal bezoeken).
+# Koppel deze repo in Cloudflare aan een Worker met de naam sleddor-spel; elke push naar main zet het spel dan live, net als op GitHub Pages.
+# De server (rankings, uitdagingen, accounts, kamers) is een aparte Worker: repo sleddor-dev.
+name = "sleddor-spel"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./sleerace"
+not_found_handling = "404-page"
